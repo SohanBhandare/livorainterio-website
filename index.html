@@ -178,6 +178,25 @@
     @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
     @keyframes bounce { 0%, 100% { transform: translateX(-50%) translateY(0); } 50% { transform: translateX(-50%) translateY(-10px); } }
   </style>
+
+  <!-- Meta Pixel Code -->
+  <script>
+  !function(f,b,e,v,n,t,s)
+  {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+  n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+  if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+  n.queue=[];t=b.createElement(e);t.async=!0;
+  t.src=v;s=b.getElementsByTagName(e)[0];
+  s.parentNode.insertBefore(t,s)}(window, document,'script',
+  'https://connect.facebook.net/en_US/fbevents.js');
+  fbq('init', '8520965148208122');
+  fbq('track', 'PageView');
+  </script>
+  <noscript><img height="1" width="1" style="display:none"
+  src="https://www.facebook.com/tr?id=8520965148208122&ev=PageView&noscript=1"
+  /></noscript>
+  <!-- End Meta Pixel Code -->
+
 </head>
 <body>
   <nav id="navbar">
@@ -359,8 +378,6 @@
           <li>Custom Furniture</li>
           <li>Office Interiors</li>
           <li>Invisible Grills</li>
-
-          
         </ul></div>
         <div class="footer-col"><h4>Contact Info</h4><ul class="footer-contact">
           <li><i data-lucide="map-pin" style="width:20px;height:20px;color:#9ca3af;"></i><span>Royal stone kannamwar nagar-1 Vikhroli-E Mumbai-400083</span></li>
