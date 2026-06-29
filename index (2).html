@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Livora – Designing Spaces, Defining Lifestyles</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root { --beige: #F5F1E8; --cream: #FAF8F3; --gold: #D4AF37; --darkGold: #B8941F; --charcoal: #2C2C2C; }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Inter', sans-serif; color: var(--charcoal); }
+    a { text-decoration: none; color: inherit; }
+    img { display: block; max-width: 100%; }
+    button { cursor: pointer; border: none; background: none; font-family: inherit; }
+    .container { width: 100%; max-width: 1280px; margin: 0 auto; padding: 0 1.5rem; }
+    @media (min-width: 1024px) { .container { padding: 0 3rem; } }
+    .section-title { font-family: 'Playfair Display', serif; font-size: clamp(2rem, 4vw, 3rem); font-weight: 700; color: var(--charcoal); margin-bottom: 1rem; }
+    .gold-line { height: 4px; width: 80px; background: var(--gold); margin-bottom: 1.5rem; }
+    .gold-line.center { margin-left: auto; margin-right: auto; }
+    #navbar { position: fixed; top: 0; left: 0; right: 0; z-index: 50; transition: all 0.3s ease; padding: 1.5rem 0; }
+    #navbar.scrolled { background: #fff; box-shadow: 0 2px 16px rgba(0,0,0,0.08); padding: 1rem 0; }
+    .nav-inner { display: flex; align-items: center; justify-content: space-between; }
+    .nav-logo { font-family: 'Playfair Display', serif; font-size: 1.75rem; font-weight: 700; color: #fff; transition: color 0.3s; }
+    #navbar.scrolled .nav-logo { color: var(--charcoal); }
+    .nav-links { display: flex; align-items: center; gap: 2rem; }
+    .nav-links a { font-size: 0.875rem; font-weight: 500; color: #fff; transition: color 0.3s; }
+    #navbar.scrolled .nav-links a { color: var(--charcoal); }
+    .nav-links a:hover { color: var(--gold); }
+    .nav-cta { background: var(--gold); color: #fff !important; padding: 0.5rem 1.5rem; border-radius: 9999px; transition: background 0.3s !important; }
+    .nav-cta:hover { background: var(--darkGold) !important; }
+    .hamburger { display: none; color: #fff; transition: color 0.3s; }
+    #navbar.scrolled .hamburger { color: var(--charcoal); }
+    #mobile-menu { display: none; margin-top: 1.5rem; background: #fff; border-radius: 0.75rem; box-shadow: 0 8px 32px rgba(0,0,0,0.12); padding: 1.5rem; flex-direction: column; gap: 1rem; }
+    #mobile-menu.open { display: flex; }
+    #mobile-menu a { font-size: 0.875rem; font-weight: 500; color: var(--charcoal); transition: color 0.3s; }
+    #mobile-menu a:hover { color: var(--gold); }
+    .mobile-cta { text-align: center; background: var(--gold) !important; color: #fff !important; padding: 0.5rem 1.5rem; border-radius: 9999px; font-weight: 500; }
+    @media (max-width: 767px) { .nav-links { display: none; } .hamburger { display: block; } }
+    #home { position: relative; height: 100vh; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+    .hero-bg { position: absolute; inset: 0; background: url('https://images.pexels.com/photos/1571460/pexels-photo-1571460.jpeg?auto=compress&cs=tinysrgb&w=1920') center/cover no-repeat; }
+    .hero-overlay { position: absolute; inset: 0; background: rgba(0,0,0,0.5); }
+    .hero-content { position: relative; z-index: 10; text-align: center; padding: 0 1.5rem; max-width: 64rem; animation: fadeIn 1s ease forwards; }
+    .hero-title { font-family: 'Playfair Display', serif; font-size: clamp(3rem, 9vw, 6rem); font-weight: 700; color: #fff; margin-bottom: 1.5rem; }
+    .hero-sub { font-size: clamp(1.1rem, 2.5vw, 1.75rem); color: var(--beige); font-weight: 300; letter-spacing: 0.05em; margin-bottom: 3rem; }
+    .hero-btns { display: flex; flex-wrap: wrap; gap: 1rem; justify-content: center; }
+    .btn-gold { display: inline-flex; align-items: center; gap: 0.5rem; background: var(--gold); color: #fff; padding: 1rem 2rem; border-radius: 9999px; font-size: 0.875rem; font-weight: 500; box-shadow: 0 4px 16px rgba(0,0,0,0.2); transition: background 0.3s; }
+    .btn-gold:hover { background: var(--darkGold); }
+    .btn-ghost { display: inline-flex; align-items: center; background: rgba(255,255,255,0.1); backdrop-filter: blur(8px); color: #fff; padding: 1rem 2rem; border-radius: 9999px; font-size: 0.875rem; font-weight: 500; border: 1px solid rgba(255,255,255,0.3); transition: background 0.3s; }
+    .btn-ghost:hover { background: rgba(255,255,255,0.2); }
+    .scroll-indicator { position: absolute; bottom: 2rem; left: 50%; transform: translateX(-50%); animation: bounce 1.5s infinite; }
+    .scroll-mouse { width: 24px; height: 40px; border: 2px solid rgba(255,255,255,0.5); border-radius: 12px; display: flex; justify-content: center; padding: 6px; }
+    .scroll-dot { width: 6px; height: 12px; background: rgba(255,255,255,0.7); border-radius: 3px; }
+    #about { padding: 6rem 0; background: var(--cream); }
+    .about-grid { display: grid; gap: 3rem; align-items: center; }
+    @media (min-width: 768px) { .about-grid { grid-template-columns: 1fr 1fr; } }
+    .about-text h2 { font-family: 'Playfair Display', serif; font-size: clamp(2rem, 4vw, 3rem); font-weight: 700; margin-bottom: 1rem; }
+    .about-text p { color: #4b5563; line-height: 1.8; font-size: 1.05rem; margin-bottom: 1rem; }
+    .stats-grid { display: grid; gap: 1.5rem; }
+    .stat-card { background: #fff; padding: 2rem; border-radius: 0.75rem; box-shadow: 0 4px 16px rgba(0,0,0,0.08); text-align: center; transition: transform 0.3s, box-shadow 0.3s; cursor: default; }
+    .stat-card:hover { transform: translateY(-8px); box-shadow: 0 12px 32px rgba(0,0,0,0.14); }
+    .stat-icon { display: inline-flex; align-items: center; justify-content: center; width: 64px; height: 64px; background: var(--beige); border-radius: 50%; margin-bottom: 1rem; transition: background 0.3s; }
+    .stat-card:hover .stat-icon { background: var(--gold); }
+    .stat-num { font-family: 'Playfair Display', serif; font-size: 2.25rem; font-weight: 700; margin-bottom: 0.25rem; }
+    .stat-label { color: #4b5563; font-weight: 500; }
+    #services { padding: 6rem 0; background: #fff; }
+    .section-header { text-align: center; margin-bottom: 4rem; }
+    .section-header p { color: #4b5563; font-size: 1.05rem; max-width: 36rem; margin: 0 auto; }
+    .services-grid { display: grid; gap: 2rem; }
+    @media (min-width: 768px) { .services-grid { grid-template-columns: repeat(2,1fr); } }
+    @media (min-width: 1024px) { .services-grid { grid-template-columns: repeat(5,1fr); } }
+    .service-card { background: var(--cream); padding: 2rem; border-radius: 0.75rem; transition: background 0.5s, transform 0.3s, box-shadow 0.3s; cursor: pointer; }
+    .service-card:hover { background: var(--charcoal); transform: translateY(-8px); box-shadow: 0 16px 40px rgba(0,0,0,0.2); }
+    .svc-icon { display: inline-flex; align-items: center; justify-content: center; width: 64px; height: 64px; background: #fff; border-radius: 50%; margin-bottom: 1.5rem; transition: background 0.5s; }
+    .service-card:hover .svc-icon { background: var(--gold); }
+    .service-card h3 { font-family: 'Playfair Display', serif; font-size: 1.25rem; font-weight: 600; margin-bottom: 1rem; transition: color 0.5s; }
+    .service-card:hover h3 { color: #fff; }
+    .service-card p { color: #4b5563; font-size: 0.9rem; line-height: 1.7; transition: color 0.5s; }
+    .service-card:hover p { color: #d1d5db; }
+    #portfolio { padding: 6rem 0; background: var(--beige); }
+    .filter-btns { display: flex; flex-wrap: wrap; justify-content: center; gap: 1rem; margin-bottom: 3rem; }
+    .filter-btn { padding: 0.5rem 1.5rem; border-radius: 9999px; font-size: 0.875rem; font-weight: 500; background: #fff; color: var(--charcoal); transition: background 0.3s, color 0.3s; }
+    .filter-btn:hover { background: var(--charcoal); color: #fff; }
+    .filter-btn.active { background: var(--gold); color: #fff; box-shadow: 0 4px 12px rgba(0,0,0,0.15); }
+    .portfolio-grid { display: grid; gap: 1.5rem; }
+    @media (min-width: 768px) { .portfolio-grid { grid-template-columns: repeat(2,1fr); } }
+    @media (min-width: 1024px) { .portfolio-grid { grid-template-columns: repeat(4,1fr); } }
+    .portfolio-item { position: relative; border-radius: 0.75rem; overflow: hidden; box-shadow: 0 4px 16px rgba(0,0,0,0.12); transition: box-shadow 0.5s; cursor: pointer; }
+    .portfolio-item:hover { box-shadow: 0 16px 48px rgba(0,0,0,0.25); }
+    .portfolio-item.hidden { display: none; }
+    .portfolio-img-wrap { aspect-ratio: 4/5; overflow: hidden; }
+    .portfolio-img-wrap img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.7s ease; }
+    .portfolio-item:hover .portfolio-img-wrap img { transform: scale(1.1); }
+    .portfolio-overlay { position: absolute; inset: 0; background: linear-gradient(to top, rgba(0,0,0,0.8) 0%, rgba(0,0,0,0.4) 50%, transparent 100%); opacity: 0; transition: opacity 0.5s; display: flex; align-items: flex-end; }
+    .portfolio-item:hover .portfolio-overlay { opacity: 1; }
+    .portfolio-info { padding: 1.5rem; transform: translateY(16px); transition: transform 0.5s; }
+    .portfolio-item:hover .portfolio-info { transform: translateY(0); }
+    .portfolio-info .cat { color: var(--gold); font-size: 0.8rem; font-weight: 500; margin-bottom: 0.5rem; }
+    .portfolio-info h3 { font-family: 'Playfair Display', serif; font-size: 1.1rem; font-weight: 600; color: #fff; }
+    #why { padding: 6rem 0; background: var(--charcoal); }
+    #why .section-title { color: #fff; }
+    #why .section-header p { color: #d1d5db; }
+    .why-grid { display: grid; gap: 2rem; }
+    @media (min-width: 768px) { .why-grid { grid-template-columns: repeat(2,1fr); } }
+    @media (min-width: 1024px) { .why-grid { grid-template-columns: repeat(4,1fr); } }
+    .why-card { text-align: center; transition: transform 0.3s; }
+    .why-card:hover { transform: translateY(-8px); }
+    .why-icon { display: inline-flex; align-items: center; justify-content: center; width: 80px; height: 80px; background: rgba(212,175,55,0.1); border-radius: 50%; margin-bottom: 1.5rem; transition: background 0.3s; }
+    .why-card:hover .why-icon { background: var(--gold); }
+    .why-card h3 { font-family: 'Playfair Display', serif; font-size: 1.4rem; font-weight: 600; color: #fff; margin-bottom: 1rem; }
+    .why-card p { color: #9ca3af; line-height: 1.7; }
+    #testimonials { padding: 6rem 0; background: #fff; }
+    .testimonial-box { max-width: 56rem; margin: 0 auto; background: var(--cream); border-radius: 1rem; padding: 2rem; box-shadow: 0 8px 32px rgba(0,0,0,0.1); }
+    @media (min-width: 768px) { .testimonial-box { padding: 3rem; } }
+    .stars { display: flex; justify-content: center; margin-bottom: 1.5rem; gap: 4px; }
+    .testimonial-text { font-size: clamp(1.05rem, 2vw, 1.3rem); color: #374151; text-align: center; line-height: 1.8; font-style: italic; font-weight: 300; margin-bottom: 2rem; }
+    .testimonial-author { display: flex; align-items: center; justify-content: center; gap: 1rem; }
+    .testimonial-author img { width: 64px; height: 64px; border-radius: 50%; object-fit: cover; box-shadow: 0 4px 12px rgba(0,0,0,0.15); }
+    .author-name { font-family: 'Playfair Display', serif; font-size: 1.1rem; font-weight: 600; }
+    .author-role { color: #4b5563; font-size: 0.9rem; }
+    .testimonial-controls { display: flex; align-items: center; justify-content: center; gap: 1rem; margin-top: 2rem; }
+    .ctrl-btn { width: 48px; height: 48px; border-radius: 50%; background: var(--gold); color: #fff; display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 12px rgba(0,0,0,0.15); transition: background 0.3s; }
+    .ctrl-btn:hover { background: var(--darkGold); }
+    .dots { display: flex; gap: 8px; align-items: center; }
+    .dot { width: 12px; height: 12px; border-radius: 6px; background: #d1d5db; transition: all 0.3s; border: none; cursor: pointer; }
+    .dot.active { background: var(--gold); width: 32px; }
+    #process { padding: 6rem 0; background: var(--beige); }
+    .process-grid { display: grid; gap: 2rem; }
+    @media (min-width: 768px) { .process-grid { grid-template-columns: repeat(2,1fr); } }
+    @media (min-width: 1024px) { .process-grid { grid-template-columns: repeat(4,1fr); } }
+    .process-card { position: relative; background: #fff; padding: 2rem; border-radius: 0.75rem; box-shadow: 0 4px 16px rgba(0,0,0,0.08); transition: transform 0.3s, box-shadow 0.3s; }
+    .process-card:hover { transform: translateY(-8px); box-shadow: 0 16px 40px rgba(0,0,0,0.14); }
+    .step-num { position: absolute; top: -16px; left: -16px; width: 48px; height: 48px; border-radius: 50%; background: var(--gold); color: #fff; display: flex; align-items: center; justify-content: center; font-family: 'Playfair Display', serif; font-size: 1.2rem; font-weight: 700; box-shadow: 0 4px 12px rgba(0,0,0,0.15); }
+    .proc-icon { display: inline-flex; align-items: center; justify-content: center; width: 64px; height: 64px; background: var(--beige); border-radius: 50%; margin-bottom: 1.5rem; margin-top: 1rem; }
+    .process-card h3 { font-family: 'Playfair Display', serif; font-size: 1.4rem; font-weight: 600; margin-bottom: 1rem; }
+    .process-card p { color: #4b5563; line-height: 1.7; }
+    .connector { display: none; position: absolute; top: 50%; right: -16px; width: 32px; height: 2px; background: var(--gold); }
+    @media (min-width: 1024px) { .connector { display: block; } }
+    #contact { padding: 6rem 0; background: #fff; }
+    .contact-grid { display: grid; gap: 3rem; max-width: 72rem; margin: 0 auto; }
+    @media (min-width: 1024px) { .contact-grid { grid-template-columns: 1fr 1fr; } }
+    .contact-info h3 { font-family: 'Playfair Display', serif; font-size: 1.75rem; font-weight: 600; margin-bottom: 1rem; }
+    .contact-info > p { color: #4b5563; line-height: 1.8; margin-bottom: 2rem; }
+    .info-items { display: flex; flex-direction: column; gap: 1.5rem; margin-bottom: 2rem; }
+    .info-item { display: flex; align-items: flex-start; gap: 1rem; }
+    .info-icon { width: 48px; height: 48px; border-radius: 50%; background: var(--beige); flex-shrink: 0; display: flex; align-items: center; justify-content: center; }
+    .info-item h4 { font-weight: 600; margin-bottom: 0.25rem; }
+    .info-item p { color: #4b5563; }
+    .whatsapp-btn { display: inline-flex; align-items: center; gap: 0.5rem; background: #22c55e; color: #fff; padding: 1rem 2rem; border-radius: 9999px; font-weight: 500; transition: background 0.3s; box-shadow: 0 4px 16px rgba(0,0,0,0.15); }
+    .whatsapp-btn:hover { background: #16a34a; }
+    .contact-form { background: var(--cream); padding: 2rem; border-radius: 1rem; box-shadow: 0 4px 24px rgba(0,0,0,0.1); }
+    .form-group { margin-bottom: 1.5rem; }
+    .form-group label { display: block; font-weight: 500; margin-bottom: 0.5rem; color: var(--charcoal); }
+    .form-group input, .form-group textarea { width: 100%; padding: 0.75rem 1rem; border: 1px solid #e5e7eb; border-radius: 0.5rem; background: #fff; font-family: inherit; font-size: 0.95rem; outline: none; transition: border-color 0.3s; color: var(--charcoal); }
+    .form-group input:focus, .form-group textarea:focus { border-color: var(--gold); }
+    .form-group textarea { resize: none; }
+    .submit-btn { width: 100%; background: var(--gold); color: #fff; padding: 1rem 2rem; border-radius: 9999px; font-family: inherit; font-size: 1rem; font-weight: 500; box-shadow: 0 4px 16px rgba(0,0,0,0.15); transition: background 0.3s; cursor: pointer; border: none; }
+    .submit-btn:hover { background: var(--darkGold); }
+    footer { background: var(--charcoal); color: #fff; }
+    .footer-inner { padding: 4rem 0 2rem; }
+    .footer-grid { display: grid; gap: 3rem; margin-bottom: 3rem; }
+    @media (min-width: 768px) { .footer-grid { grid-template-columns: repeat(2,1fr); } }
+    @media (min-width: 1024px) { .footer-grid { grid-template-columns: repeat(4,1fr); } }
+    .footer-brand h3 { font-family: 'Playfair Display', serif; font-size: 1.75rem; font-weight: 700; margin-bottom: 1rem; }
+    .footer-brand p { color: #9ca3af; margin-bottom: 1.5rem; line-height: 1.6; }
+    .social-links { display: flex; gap: 1rem; }
+    .social-btn { width: 40px; height: 40px; border-radius: 50%; background: rgba(212,175,55,0.1); color: #fff; display: flex; align-items: center; justify-content: center; transition: background 0.3s; }
+    .social-btn:hover { background: var(--gold); }
+    .footer-col h4 { font-family: 'Playfair Display', serif; font-size: 1.1rem; font-weight: 600; margin-bottom: 1rem; }
+    .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 0.75rem; }
+    .footer-col ul li { color: #9ca3af; }
+    .footer-col ul li a { color: #9ca3af; transition: color 0.3s; }
+    .footer-col ul li a:hover { color: var(--gold); }
+    .footer-contact li { display: flex; align-items: flex-start; gap: 0.75rem; }
+    .footer-bottom { border-top: 1px solid #374151; padding: 2rem 0; text-align: center; color: #9ca3af; font-size: 0.9rem; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes bounce { 0%, 100% { transform: translateX(-50%) translateY(0); } 50% { transform: translateX(-50%) translateY(-10px); } }
+  </style>
+</head>
+<body>
+  <nav id="navbar">
+    <div class="container">
+      <div class="nav-inner">
+        <a href="#home" class="nav-logo">Livora</a>
+        <div class="nav-links">
+          <a href="#home">Home</a><a href="#about">About</a><a href="#services">Services</a>
+          <a href="#portfolio">Portfolio</a><a href="#testimonials">Testimonials</a>
+          <a href="#contact">Contact</a><a href="#contact" class="nav-cta">Get Started</a>
+        </div>
+        <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+          <i data-lucide="menu" style="width:28px;height:28px;"></i>
+        </button>
+      </div>
+      <div id="mobile-menu">
+        <a href="#home" onclick="closeMobileMenu()">Home</a>
+        <a href="#about" onclick="closeMobileMenu()">About</a>
+        <a href="#services" onclick="closeMobileMenu()">Services</a>
+        <a href="#portfolio" onclick="closeMobileMenu()">Portfolio</a>
+        <a href="#testimonials" onclick="closeMobileMenu()">Testimonials</a>
+        <a href="#contact" onclick="closeMobileMenu()">Contact</a>
+        <a href="#contact" class="mobile-cta" onclick="closeMobileMenu()">Get Started</a>
+      </div>
+    </div>
+  </nav>
+  <section id="home">
+    <div class="hero-bg"></div><div class="hero-overlay"></div>
+    <div class="hero-content">
+      <h1 class="hero-title">Livora</h1>
+      <p class="hero-sub">Designing Spaces, Defining Lifestyles</p>
+      <div class="hero-btns">
+        <a href="#portfolio" class="btn-gold">Explore Designs <i data-lucide="arrow-right" style="width:18px;height:18px;"></i></a>
+        <a href="#contact" class="btn-ghost">Get Consultation</a>
+      </div>
+    </div>
+    <div class="scroll-indicator"><div class="scroll-mouse"><div class="scroll-dot"></div></div></div>
+  </section>
+  <section id="about">
+    <div class="container">
+      <div class="about-grid">
+        <div class="about-text">
+          <h2>Where Elegance Meets Comfort</h2>
+          <div class="gold-line"></div>
+          <p>At Livora, we believe that every space has a story to tell. Our passion lies in transforming ordinary rooms into extraordinary experiences, where luxury meets functionality and comfort embraces elegance.</p>
+          <p>With over a decade of expertise in crafting bespoke interiors, we specialize in creating spaces that reflect your unique personality and lifestyle.</p>
+        </div>
+        <div class="stats-grid">
+          <div class="stat-card"><div class="stat-icon"><i data-lucide="briefcase" style="width:28px;height:28px;"></i></div><div class="stat-num">100+</div><div class="stat-label">Projects Completed</div></div>
+          <div class="stat-card"><div class="stat-icon"><i data-lucide="users" style="width:28px;height:28px;"></i></div><div class="stat-num">50+</div><div class="stat-label">Happy Clients</div></div>
+          <div class="stat-card"><div class="stat-icon"><i data-lucide="award" style="width:28px;height:28px;"></i></div><div class="stat-num">15+</div><div class="stat-label">Years Experience</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section id="services">
+    <div class="container">
+      <div class="section-header"><h2 class="section-title">Our Services</h2><div class="gold-line center"></div><p>Comprehensive interior design solutions tailored to your vision and lifestyle</p></div>
+      <div class="services-grid">
+        <div class="service-card"><div class="svc-icon"><i data-lucide="home" style="width:28px;height:28px;"></i></div><h3>Residential Interiors</h3><p>Transform your home into a sanctuary with our bespoke residential design solutions.</p></div>
+        <div class="service-card"><div class="svc-icon"><i data-lucide="building-2" style="width:28px;height:28px;"></i></div><h3>Commercial Spaces</h3><p>Create inspiring work environments that enhance productivity and brand identity.</p></div>
+        <div class="service-card"><div class="svc-icon"><i data-lucide="utensils-crossed" style="width:28px;height:28px;"></i></div><h3>Modular Kitchen Design</h3><p>Custom-designed kitchens that blend aesthetics with functionality seamlessly.</p></div>
+        <div class="service-card"><div class="svc-icon"><i data-lucide="briefcase" style="width:28px;height:28px;"></i></div><h3>Office Furniture</h3><p>Ergonomic and stylish office solutions that boost productivity and comfort.</p></div>
+        <div class="service-card"><div class="svc-icon"><i data-lucide="sofa" style="width:28px;height:28px;"></i></div><h3>Furniture &amp; Decor</h3><p>Curated furniture and decor pieces that elevate your space to new heights.</p></div>
+      </div>
+    </div>
+  </section>
+  <section id="portfolio">
+    <div class="container">
+      <div class="section-header"><h2 class="section-title">Our Portfolio</h2><div class="gold-line center"></div><p>Explore our collection of meticulously crafted spaces</p>
+        <div class="filter-btns" style="margin-top:2rem;">
+          <button class="filter-btn active" data-filter="All">All</button>
+          <button class="filter-btn" data-filter="Living Room">Living Room</button>
+          <button class="filter-btn" data-filter="Bedroom">Bedroom</button>
+          <button class="filter-btn" data-filter="Office">Office</button>
+          <button class="filter-btn" data-filter="Kitchen">Kitchen</button>
+        </div>
+      </div>
+      <div class="portfolio-grid" id="portfolio-grid">
+        <div class="portfolio-item" data-cat="Living Room"><div class="portfolio-img-wrap"><img src="https://images.pexels.com/photos/1918291/pexels-photo-1918291.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Modern Luxury Living" loading="lazy" /></div><div class="portfolio-overlay"><div class="portfolio-info"><p class="cat">Living Room</p><h3>Modern Luxury Living</h3></div></div></div>
+        <div class="portfolio-item" data-cat="Bedroom"><div class="portfolio-img-wrap"><img src="https://images.pexels.com/photos/1743229/pexels-photo-1743229.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Serene Bedroom Retreat" loading="lazy" /></div><div class="portfolio-overlay"><div class="portfolio-info"><p class="cat">Bedroom</p><h3>Serene Bedroom Retreat</h3></div></div></div>
+        <div class="portfolio-item" data-cat="Office"><div class="portfolio-img-wrap"><img src="https://images.pexels.com/photos/7876708/pexels-photo-7876708.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Executive Office Space" loading="lazy" /></div><div class="portfolio-overlay"><div class="portfolio-info"><p class="cat">Office</p><h3>Executive Office Space</h3></div></div></div>
+        <div class="portfolio-item" data-cat="Kitchen"><div class="portfolio-img-wrap"><img src="https://images.pexels.com/photos/2724749/pexels-photo-2724749.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Contemporary Kitchen" loading="lazy" /></div><div class="portfolio-overlay"><div class="portfolio-info"><p class="cat">Kitchen</p><h3>Contemporary Kitchen</h3></div></div></div>
+        <div class="portfolio-item" data-cat="Living Room"><div class="portfolio-img-wrap"><img src="https://images.pexels.com/photos/1457842/pexels-photo-1457842.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Elegant Lounge" loading="lazy" /></div><div class="portfolio-overlay"><div class="portfolio-info"><p class="cat">Living Room</p><h3>Elegant Lounge</h3></div></div></div>
+        <div class="portfolio-item" data-cat="Bedroom"><div class="portfolio-img-wrap"><img src="https://images.pexels.com/photos/2747901/pexels-photo-2747901.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Minimalist Suite" loading="lazy" /></div><div class="portfolio-overlay"><div class="portfolio-info"><p class="cat">Bedroom</p><h3>Minimalist Suite</h3></div></div></div>
+        <div class="portfolio-item" data-cat="Office"><div class="portfolio-img-wrap"><img src="https://images.pexels.com/photos/3184291/pexels-photo-3184291.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Creative Workspace" loading="lazy" /></div><div class="portfolio-overlay"><div class="portfolio-info"><p class="cat">Office</p><h3>Creative Workspace</h3></div></div></div>
+        <div class="portfolio-item" data-cat="Kitchen"><div class="portfolio-img-wrap"><img src="https://images.pexels.com/photos/2089698/pexels-photo-2089698.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Luxury Culinary Space" loading="lazy" /></div><div class="portfolio-overlay"><div class="portfolio-info"><p class="cat">Kitchen</p><h3>Luxury Culinary Space</h3></div></div></div>
+      </div>
+    </div>
+  </section>
+  <section id="why">
+    <div class="container">
+      <div class="section-header"><h2 class="section-title">Why Choose Livora</h2><div class="gold-line center"></div><p>Experience the difference with our commitment to excellence</p></div>
+      <div class="why-grid">
+        <div class="why-card"><div class="why-icon"><i data-lucide="gem" style="width:32px;height:32px;"></i></div><h3>Premium Materials</h3><p>We source only the finest materials from trusted suppliers worldwide.</p></div>
+        <div class="why-card"><div class="why-icon"><i data-lucide="palette" style="width:32px;height:32px;"></i></div><h3>Customized Designs</h3><p>Every project is tailored to your unique taste and requirements.</p></div>
+        <div class="why-card"><div class="why-icon"><i data-lucide="clock" style="width:32px;height:32px;"></i></div><h3>On-Time Delivery</h3><p>We respect your time and ensure timely project completion.</p></div>
+        <div class="why-card"><div class="why-icon"><i data-lucide="dollar-sign" style="width:32px;height:32px;"></i></div><h3>Affordable Luxury</h3><p>Premium quality at competitive prices without compromising excellence.</p></div>
+      </div>
+    </div>
+  </section>
+  <section id="testimonials">
+    <div class="container">
+      <div class="section-header"><h2 class="section-title">Client Testimonials</h2><div class="gold-line center"></div><p>Hear what our clients have to say about their experience with us</p></div>
+      <div class="testimonial-box">
+        <div class="stars" id="stars"></div>
+        <p class="testimonial-text" id="testi-text"></p>
+        <div class="testimonial-author"><img id="testi-img" src="" alt="" /><div><div class="author-name" id="testi-name"></div><div class="author-role" id="testi-role"></div></div></div>
+      </div>
+      <div class="testimonial-controls">
+        <button class="ctrl-btn" id="prev-testi"><i data-lucide="chevron-left" style="width:24px;height:24px;"></i></button>
+        <div class="dots" id="testi-dots"></div>
+        <button class="ctrl-btn" id="next-testi"><i data-lucide="chevron-right" style="width:24px;height:24px;"></i></button>
+      </div>
+    </div>
+  </section>
+  <section id="process">
+    <div class="container">
+      <div class="section-header"><h2 class="section-title">Our Process</h2><div class="gold-line center"></div><p>A seamless journey from concept to completion</p></div>
+      <div class="process-grid">
+        <div class="process-card"><div class="step-num">1</div><div class="proc-icon"><i data-lucide="message-square" style="width:28px;height:28px;"></i></div><h3>Consultation</h3><p>We begin with understanding your vision, requirements, and budget.</p><div class="connector"></div></div>
+        <div class="process-card"><div class="step-num">2</div><div class="proc-icon"><i data-lucide="lightbulb" style="width:28px;height:28px;"></i></div><h3>Design</h3><p>Our team creates detailed concepts and 3D visualizations for your approval.</p><div class="connector"></div></div>
+        <div class="process-card"><div class="step-num">3</div><div class="proc-icon"><i data-lucide="hammer" style="width:28px;height:28px;"></i></div><h3>Execution</h3><p>Skilled craftsmen bring the design to life with precision and care.</p><div class="connector"></div></div>
+        <div class="process-card"><div class="step-num">4</div><div class="proc-icon"><i data-lucide="package" style="width:28px;height:28px;"></i></div><h3>Delivery</h3><p>We ensure everything is perfect before handing over your dream space.</p></div>
+      </div>
+    </div>
+  </section>
+  <section id="contact">
+    <div class="container">
+      <div class="section-header"><h2 class="section-title">Get In Touch</h2><div class="gold-line center"></div><p>Ready to transform your space? Let's discuss your project</p></div>
+      <div class="contact-grid">
+        <div class="contact-info">
+          <h3>Let's Create Something Beautiful</h3>
+          <p>Whether you're planning a complete home makeover or just looking to refresh a single room, we're here to help bring your vision to life.</p>
+          <div class="info-items">
+            <div class="info-item"><div class="info-icon"><i data-lucide="map-pin" style="width:20px;height:20px;"></i></div><div><h4>Visit Us</h4><p>Royal stone kannamwar nagar-1 Vikhroli-E Mumbai-400083</p></div></div>
+            <div class="info-item"><div class="info-icon"><i data-lucide="phone" style="width:20px;height:20px;"></i></div><div><h4>Call Us</h4><p>9920035415 / 8433662350</p></div></div>
+            <div class="info-item"><div class="info-icon"><i data-lucide="mail" style="width:20px;height:20px;"></i></div><div><h4>Email Us</h4><p>livorainterio@gmail.com</p></div></div>
+          </div>
+          <a href="https://wa.me/919920035415" target="_blank" rel="noopener noreferrer" class="whatsapp-btn">
+            <i data-lucide="message-circle" style="width:20px;height:20px;"></i> Chat on WhatsApp
+          </a>
+        </div>
+        <div class="contact-form">
+          <form id="contact-form" action="https://api.web3forms.com/submit" method="POST">
+            <input type="hidden" name="access_key" value="d86f4f26-83d5-4e5e-9b99-d714b027223e" />
+            <input type="hidden" name="subject" value="New Enquiry from Livora Website" />
+            <input type="hidden" name="redirect" value="false" />
+            <div class="form-group"><label for="name">Full Name</label><input type="text" id="name" name="name" placeholder="Your name" required /></div>
+            <div class="form-group"><label for="phone">Phone Number</label><input type="tel" id="phone" name="phone" placeholder="+91 XXXXXXXXXX" required /></div>
+            <div class="form-group"><label for="email">Email Address</label><input type="email" id="email" name="email" placeholder="email@example.com" required /></div>
+            <div class="form-group"><label for="message">Message</label><textarea id="message" name="message" rows="4" placeholder="Tell us about your project..." required></textarea></div>
+            <button type="submit" class="submit-btn">Send Message</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+  <footer>
+    <div class="container footer-inner">
+      <div class="footer-grid">
+        <div class="footer-brand"><h3>Livora</h3><p>Designing Spaces, Defining Lifestyles</p>
+          <div class="social-links">
+  <a href="https://www.instagram.com/livora.in_/" target="_blank" rel="noopener noreferrer" class="social-btn" aria-label="Instagram">
+    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+  </a>
+  <a href="https://www.facebook.com/profile.php?id=61591192652320" target="_blank" rel="noopener noreferrer" class="social-btn" aria-label="Facebook">
+    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+  </a>
+</div>
+        </div>
+        <div class="footer-col"><h4>Quick Links</h4><ul><li><a href="#home">Home</a></li><li><a href="#about">About Us</a></li><li><a href="#services">Services</a></li><li><a href="#portfolio">Portfolio</a></li></ul></div>
+        <div class="footer-col"><h4>Services</h4><ul>
+          <li>Residential Interiors</li>
+          <li>Commercial Spaces</li>
+          <li>Modular Kitchen Design</li>
+          <li>Trunkey projects </li>
+          <li>Furniture &amp; Decor</li>
+          <li>Custom Furniture</li>
+          <li>Office Interiors</li>
+          <li>Invisible Grills</li>
+
+          
+        </ul></div>
+        <div class="footer-col"><h4>Contact Info</h4><ul class="footer-contact">
+          <li><i data-lucide="map-pin" style="width:20px;height:20px;color:#9ca3af;"></i><span>Royal stone kannamwar nagar-1 Vikhroli-E Mumbai-400083</span></li>
+          <li><i data-lucide="phone" style="width:20px;height:20px;color:#9ca3af;"></i><span>9920035415 / 8433662350</span></li>
+          <li><i data-lucide="mail" style="width:20px;height:20px;color:#9ca3af;"></i><span>livorainterio@gmail.com</span></li>
+        </ul></div>
+      </div>
+      <div class="footer-bottom"><p>&copy; <span id="year"></span> Livora. All rights reserved. Crafted with passion for exceptional spaces.</p></div>
+    </div>
+  </footer>
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+  <script>
+    lucide.createIcons();
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => { navbar.classList.toggle('scrolled', window.scrollY > 50); });
+    const hamburger = document.getElementById('hamburger');
+    const mobileMenu = document.getElementById('mobile-menu');
+    let menuOpen = false;
+    hamburger.addEventListener('click', () => {
+      menuOpen = !menuOpen;
+      mobileMenu.classList.toggle('open', menuOpen);
+      hamburger.innerHTML = menuOpen ? '<i data-lucide="x" style="width:28px;height:28px;"></i>' : '<i data-lucide="menu" style="width:28px;height:28px;"></i>';
+      lucide.createIcons();
+    });
+    function closeMobileMenu() { menuOpen = false; mobileMenu.classList.remove('open'); hamburger.innerHTML = '<i data-lucide="menu" style="width:28px;height:28px;"></i>'; lucide.createIcons(); }
+    const filterBtns = document.querySelectorAll('.filter-btn');
+    const portfolioItems = document.querySelectorAll('.portfolio-item');
+    filterBtns.forEach(btn => { btn.addEventListener('click', () => { filterBtns.forEach(b => b.classList.remove('active')); btn.classList.add('active'); const filter = btn.dataset.filter; portfolioItems.forEach(item => { item.classList.toggle('hidden', filter !== 'All' && item.dataset.cat !== filter); }); }); });
+    const testimonials = [
+      { name: 'Deep C', role: 'Homeowner', rating: 5, image: 'https://lh3.googleusercontent.com/a-/ALV-UjXGjz6bPbOVZiEwcwA51fEWPTmIpp0y0XL6QDCLJVhOHVWd0A=w72-h72-p-rp-mo-br100', text: 'I had a conservative requirement for interior and a low budget. The service provided was very customized. Mr. Sunand and Mr. Sohan had a very good and customer friendly approach. They finished the whole interior within the promised timelines. Overall a wonderful experience. Highly recommended.' },
+      { name: 'Jyoth Bhoga', role: 'Homeowner', rating: 5, image: 'https://lh3.googleusercontent.com/a-/ALV-UjUj2Pv5ab5uSJbNq5pOk6LXcc8Snn47S0ajh652MgJgY2WsDzAt4g=w72-h72-p-rp-mo-ba12-br100', text: 'Did a good job.' },
+      { name: 'Viraj Sadare', role: 'Homeowner', rating: 5, image: 'https://lh3.googleusercontent.com/a/ACg8ocJNBUvqaUsUAkydEC0fL-RLRtlc1RMYem1HPeCNyL0SkDc-=w72-h72-p-rp-mo-br100', text: 'Excellent experience! Livora Furniture and Interiors provided high-quality products and timely service. Very professional team. Highly recommended!' }
+    ];
+    let activeIndex = 0;
+    function renderTestimonial() {
+      const t = testimonials[activeIndex];
+      document.getElementById('testi-text').textContent = '"' + t.text + '"';
+      document.getElementById('testi-name').textContent = t.name;
+      document.getElementById('testi-role').textContent = t.role;
+      const img = document.getElementById('testi-img'); img.src = t.image; img.alt = t.name;
+      document.getElementById('stars').innerHTML = Array.from({length: t.rating}, () => '<i data-lucide="star" style="width:24px;height:24px;color:#D4AF37;fill:#D4AF37;"></i>').join('');
+      lucide.createIcons();
+      const dotsEl = document.getElementById('testi-dots');
+      dotsEl.innerHTML = testimonials.map((_, i) => '<button class="dot' + (i === activeIndex ? ' active' : '') + '" data-index="' + i + '"></button>').join('');
+      dotsEl.querySelectorAll('.dot').forEach(dot => { dot.addEventListener('click', () => { activeIndex = +dot.dataset.index; renderTestimonial(); }); });
+    }
+    document.getElementById('prev-testi').addEventListener('click', () => { activeIndex = (activeIndex - 1 + testimonials.length) % testimonials.length; renderTestimonial(); });
+    document.getElementById('next-testi').addEventListener('click', () => { activeIndex = (activeIndex + 1) % testimonials.length; renderTestimonial(); });
+    renderTestimonial();
+    document.getElementById('contact-form').addEventListener('submit', async function(e) {
+      e.preventDefault();
+      const btn = this.querySelector('.submit-btn');
+      btn.textContent = 'Sending...'; btn.disabled = true;
+      try {
+        const response = await fetch('https://api.web3forms.com/submit', { method: 'POST', body: new FormData(this) });
+        const data = await response.json();
+        if (data.success) { btn.textContent = 'Message Sent!'; btn.style.background = '#22c55e'; this.reset(); setTimeout(() => { btn.textContent = 'Send Message'; btn.style.background = ''; btn.disabled = false; }, 3000); }
+        else { btn.textContent = 'Failed. Try Again.'; btn.disabled = false; }
+      } catch(err) { btn.textContent = 'Failed. Try Again.'; btn.disabled = false; }
+    });
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
